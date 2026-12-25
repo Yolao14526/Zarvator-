@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="fr" data-processed-994200206="true"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zervator</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&amp;display=swap" rel="stylesheet"><style>:root{--v:#8b3dff;--b:#1fa8ff;color-scheme:dark}*{box-sizing:border-box}
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zervator</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&display=swap" rel="stylesheet"><style>:root{--v:#8b3dff;--b:#1fa8ff;color-scheme:dark}*{box-sizing:border-box}
 body{margin:0;background:#05030c;color:#e9e6ff;font:16px/1.6 system-ui,sans-serif}
 header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 5vw;border-bottom:1px solid #8b3dff55}
 a{color:inherit;text-decoration:none}nav{display:flex;gap:1.5rem}
@@ -36,115 +35,10 @@ button,.btn{border-radius:99px;padding:.6rem 1.4rem;transition:.25s}button:hover
 #app>.box.row{padding:1rem;margin:.6rem 0;border:1px solid #8b3dff44;border-radius:12px;background:#100a22}
 dialog{border-radius:18px;padding:1.6rem;box-shadow:0 0 70px #8b3dff77}input:focus,textarea:focus,select:focus{outline:2px solid #1fa8ff}
 #page{padding:1rem;border:1px solid #8b3dff44;border-radius:12px;background:#0b0718}
+#reader{position:relative;padding-top:3.8rem}#close{position:absolute;top:.6rem;right:0;z-index:4}#reader:fullscreen{padding:3.8rem 1rem 1rem}#reader:fullscreen #close{position:fixed;right:1rem}
+.leaf{position:absolute;z-index:3;overflow:hidden;pointer-events:none;max-width:none;margin:0;padding:1rem;white-space:pre-wrap;font-family:Georgia,serif;background:#0b0718;border:1px solid #8b3dff88;border-radius:12px;box-shadow:0 0 40px #000}.leaf canvas{display:block;margin:auto}.night .leaf{color:#c9a982}
 </style>
-<style>
-  @keyframes fadeOut {
-    0% { transform: scale(1); opacity: 1; }
-    25% { transform: scale(1.03); opacity: 0.75; }
-    50% { transform: scale(1.05); opacity: 0.5; }
-    100% {
-      transform: scale(1.1);
-      opacity: 0;
-      filter: blur(2px);
-    }
-  }
-
-  [data-ad-processed="true"] {
-    position: relative;
-  }
-
-  [data-ad-processed="true"]::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 8px;
-    height: 8px;
-    background-color: rgba(26, 115, 232, 0.5);
-    border-radius: 50%;
-    z-index: 9999;
-  }
-
-  .ad-explode {
-    animation: fadeOut 0.5s ease-out forwards !important;
-  }
-
-  .ad-removed {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    position: absolute !important;
-    z-index: -9999 !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-</style><style id="sweezy-cursors--styles">
-      body a,
-      body button,
-      body [type='button'],
-      body input[type='reset'],
-      body input[type='submit'],
-      body [role="button"],
-      ::-webkit-search-cancel-button,
-      ::-webkit-search-decoration,
-      ::-webkit-scrollbar-button, 
-      ::-webkit-file-upload-button,
-      body .sweezy-custom-cursor-hover,
-      body button.sweezy-custom-cursor-hover,
-      body a.sweezy-custom-cursor-hover {
-        cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAABU5JREFUWEe9l2tsFFUUx//nzsy23RaKaZnStN3dCQWMaCAQCUFNMBalRqNgiR8sIjF+JNQYIdHEKGh8RB4JGu2GIBoiREQRISomysM14iOIPLQFO9N0+8BdGuhj233MXHN3ZrfLuttKNTvJZHf23rvnd/7n3HPuEPJcHo9nFWPsJSKaCaAdwHO6rn+eb/5kf6dcC71e7wpG7JNqWFjCEzhOMkIgyzTNxq6urqOTNZZrXU4ATdNOVXBr0XEMwc0IAxLhrrgbA6BvDMO4pxAAfQ1IVPmlUUCi5L06WoTvTNZhGIYIyf925VPg8jKWUFtdUYDZAM0RFwKJQgJIptpaEgMk2ACDCgKxQgIoptpaFk+HoPmqjMAoFTAERabaWp4AZJZUoTkkITBSSIBiS22tNMcU6GUIRFBABdxcba2yANlJwiAQGCwkQBlXW2u4rYBMaNaBwAAvnAINU7nq99reJwEuWghc5RxAD+d87/Dw8KZwODz4XwtCZh0oqqmpmd7d3d2jaVpvwzSo/pksHYKt3Rb6LaBtiOOHK5ZgOs85X22aphkMBtsARCcDkwTw+XwtRLQJwBTOeSeA6csqyO2fIzm7QKhg1wMoDAcuW3j61ChkUaTs6xqALbquvwLAuhEQ8nq9jxGjPbe5gYZphH1hoC8GNFQS/HPldAiSyegkpIDYfDaG6ikMikw49GcMv/QmQITdnPMdkUikPRQKDf0bEPL5fD+rLiw8OV+CixEuWYS7T8XROEOCf54yZjRlPAWS+exiWPf1EI78EYNIEiKMWpa10zTNDcFgcGQ8EAEQebiKlWyrlxyJCY0/xVFXSvAvdNkhyDbuJGYqQcV4OAHs/z2KqaUMx9qj+PK8CBFE97wXgJkPIgmwsloq2XKzkBtJY5svmega4fAvLs4dgsxwpGCyFNl+cgjbDl8DgT/Z2dm5Ky+Apmlt88pp9qeLXXbnkwlnI8COthj8d5ZkeC+UcBIxW5VsRSSCWcywYGMQgyP8qK7r942nwG4C1px70A13OskIfQlghtuRP9O7tMeiR2QkZmqOo6LQf60/hGNnIn2GYVTnBfB4PE0gtn/7kmKs8DhJl9PgWFEai73dqK4DcQ4wQskN+/rx8beDcV3XXXkBamtrS2RZ7l6gSjcdaCxLhyEzwXJ6mgsyZdz5bHk/hM+ODUYMwyjNCyAGvF7vGyanZw+vmop5laL4CG9zyJ+W2ZE+8zlt3FHExbDyxSB+bY+267o+ZyKAaiK6dHut4v6oqRxgGcmWGef0d3u3JCFTIcj0XiaMMMLcRy+KuvCBYRhrxgUQg5qmvRw3+fNvPVKOh2YX2QayZc6GyZI8vUsYYd/3g9i4tU9sw6bOzs4DEwKIXFAU5Te3jPqvWlTUlGUVoH8YEwrg+pwRcxghrhCWPtWB3r8SXbqui1N0fEIAMaG2tnaRoign6lW56OB61d6WqTtZI0Ro8sieNA5AIby+9wre2RMWJXmtYRi7xy3F2YM+n+8JAO/N97iwp6UKpS5m//F4Cecc3cWcQz8OYd0LQTAJXxiGcf9EDSnne4HP51sPYJtnukw7n6nGrEqnKybD4CRoZkgEoIvh3YP9eO3tyyCGCwDuMAzj6qQAxCLxcipJ0i5wXta8vByPL5+Geo/LbitJj21VrCKGE6eHsXVXCGcujECS6GQ0Gl3Z09MTnsi4GM+pQGphXV3dTFmWtwN4IBqzUKMquHVWMSqEIkQIheM4fS6C/gETisyucc5fNQzjzfG6XzbUuACpyZqmzbEsq4kxtpRzfgsRVThjIQBnOOdHGGMfdnR0iJPRDV1/A/S02zBdMZSwAAAAAElFTkSuQmCC") 6 3, pointer !important;
-      }
-    
-      html,
-      body,
-      body select,
-      body .sweezy-custom-cursor-default-hover {
-        cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAABOtJREFUWEe913tsFEUcB/Dv7O3ttZRSykNNc7R3hsQokiCiYjCYEEgqKCH2dRI1EjBCFGMI8Ifx+YftVTQ+ImI0MSYaosT+wR/yUAwRFSWGEq34CJKd7V1bSoGDPu56u7PzM3O7V1oooU8mudxudm9+n/3NzG9uWTQa3UBEOwB0MMZipmn+gRvYWDQa7Y5WhIrPddnoSVO3EOLhRCLx440yKIATq5qhr6uegdhGE6mLIi2Jqi3L2n8jEB7g0VK9/pmbkbggUP0cR9d54QB43DTNPZON8ABrSvX6p28CJOFcn0TtFgtmmy2J6HnLsnZOJiIHqHtkut6w3gPAJfTahLWvJNHyXz+I6CXLst6YLIQHWDVdb1g32wMID5FxCU+92YFjJzMA0VuWZW2bDIQC2LGVJcH6J2blAsOF9y0JQhI27erCd8f7wBg+45xvUFcnEqIA2VhliVG/dqYP8DKQ/xABL+6+gN0/90LTsJdzXgcgO1GIHKBuxTSjITZjKED4mVAYIsT3X8KH3/dCD7BD6XR6TWdnZ99EIDzAsmKjodYH+HMgl4H8sfqWhJ1H02g82I2AhmOO46xqa2s7P16EB3iw2Giomu5lYHDQq86BPScz2P5ND5iGv4UQK5LJZNt4EDlA7dKpRnx1yTAAAEJ6007BcseEfdzB5n09kAB3XXd5IpE4PVaEB3igyIivHAZwVTY8gML8cMbFhm97lUltYpVj3cQ8wOIiI15ZfHUGhhuOfCYE4URK4snDGfRJXBRCrB7LJuYB7plixFdMvQy4VmD19I6/RHP3SJzqIcSOZnHBoTSAKs75gdEMhwdYWGjEl031J6D0x3tQoMGgYY4TGYmaZoGzNmwp5VrLsppGilCA/toFhaH40ilDJhrydUBNvFza/So5+FyVbr98d2YJj510wbOs2zTNktEB5heE4ksKLwcaCOgHv2IVtGcIX7a7aE5JnE4DKUHISoABIKCDc142KkDN7aFQ4+KCoTVgAOE/vZ/63y65qGsWUJsDgAQR/QngDBH1Auh3XffzZDLZMjrAbUaocVFoaAby+0F+0vnLr+msxJZTLhjRVsuy3h5poGvdl5sDNXODocYFhgcg4EinQFPCRVda4tmKAJYU+YXIJTgu4b7fJVIujnPOF00EIFNzq17QOM8AT0tsa87i1/MSOkOGMeaUGZh25K4ANDtfESXePwu808VAJJdZlnV4PAiVgUx1RC+4v5Rh2wlbFbp+AI0A3gVQ5wIffRxlqFRZ8IelRxDuNjVVEvZxzleNF9A1M4hZZ7KEoMZaiKiWc/6P6jQcDhcGg0FrfgHN3ls+aKNyCS+nNHzRq5GU8s7W1ta/xopg5eXlNZqmvQ7gF9u2N7e3t6uKNtAikcirgvDa3rDEwkB+WRLaHWBxKoQA0aec8/VjBlzvh2VlZbMMw2hdXkCFn5Q6lwuSS9iUDuKg0FX1i1iW1XG9voa7nlvM12uRSGSXANv4U2kWFeTviC7QIhgesgthMGw3TVO93o26jQgQDofn6rr+b8xwtYagPfD33XGBubIIGuE9zvkLo44Or3qOqEWj0a81oqrdwX7cS24OsYMMfEAhaKAY5/yrEXV0xU0jBlRUVEQZY0cl2C13wMUlMLRBU8EP+EtRTipAdT5nzpyyQCCwFcA8VaSI6BDnXL26qXfJMbX/AaJ6SE5q1mCzAAAAAElFTkSuQmCC") 1 1, auto !important;
-      }
-    </style><style>
-  @keyframes fadeOut {
-    0% { transform: scale(1); opacity: 1; }
-    25% { transform: scale(1.03); opacity: 0.75; }
-    50% { transform: scale(1.05); opacity: 0.5; }
-    100% {
-      transform: scale(1.1);
-      opacity: 0;
-      filter: blur(2px);
-    }
-  }
-
-  [data-ad-processed="true"] {
-    position: relative;
-  }
-
-  [data-ad-processed="true"]::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 8px;
-    height: 8px;
-    background-color: rgba(26, 115, 232, 0.5);
-    border-radius: 50%;
-    z-index: 9999;
-  }
-
-  .ad-explode {
-    animation: fadeOut 0.5s ease-out forwards !important;
-  }
-
-  .ad-removed {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    position: absolute !important;
-    z-index: -9999 !important;
-    width: 0 !important;
-    height: 0 !important;
-  }
-</style></head><body><header><a class="logo" href="#/">ZERVATOR</a><nav><a href="#/">Accueil</a><a href="#/biblio">Bibliothèque</a></nav></header><main id="app"></main><dialog id="dlg"></dialog>
+<header><a class="logo" href="#/">ZERVATOR</a><nav><a href="#/">Accueil</a><a href="#/biblio">Bibliothèque</a></nav></header><main id="app"></main><dialog id="dlg"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -218,18 +112,24 @@ async function biblio(f='all'){const {tomes}=await api('home'),F={all:['Tous les
  app.innerHTML=`<h1>Bibliothèque</h1><div class="row">${Object.keys(F).map(k=>`<button data-k="${k}" class="${k===f?'main':''}">${F[k][0]}</button>`).join('')}</div>${grid(F[f][1](tomes))}`;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>biblio(b.dataset.k))}
 const pdfSource=async t=>{const f=(sessionStorage.zvs==='1'||!t.pf)&&await dbGet(t.id+'.pdf');return f?{data:await f.arrayBuffer()}:{url:t.pf}};
+function flip(fwd){const src=$('#page');if(!src.firstChild||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const g=src.cloneNode(true),old=src.querySelector('canvas');g.removeAttribute('id');g.className='leaf';if(old)g.querySelector('canvas').getContext('2d').drawImage(old,0,0);
+ Object.assign(g.style,{top:src.offsetTop+'px',left:src.offsetLeft+'px',width:src.offsetWidth+'px',height:src.offsetHeight+'px',transformOrigin:fwd?'left center':'right center'});
+ src.parentNode.append(g);g.animate([{transform:'perspective(1600px) rotateY(0)',filter:'brightness(1)',opacity:1},{opacity:1,offset:.7},{transform:`perspective(1600px) rotateY(${fwd?-110:110}deg)`,filter:'brightness(.45)',opacity:0}],{duration:750,easing:'cubic-bezier(.45,.05,.35,1)'}).onfinish=()=>g.remove()}
+for(const type of ['keydown','keyup'])addEventListener(type,v=>{if(v.code!=='Space'||!$('#reader')||dlg.open||/INPUT|TEXTAREA|SELECT/.test(v.target.tagName))return;v.preventDefault();v.stopImmediatePropagation();if(type==='keydown'&&!v.repeat)$('#next').click()},true);
 let onKey;
 async function read(id){const t=await api('tomes/'+id),key='zv'+id;let pages=[],starts=[],pdf,size=18,p=0,turn=0,reader;
  if(t.pdf){pdf=await openPdf(await pdfSource(t));pages=Array(pdf.numPages);starts=t.list.map(c=>[c.title,c.page-1])}
  else for(const c of t.list){starts.push([c.title,pages.length]);pages.push(...c.content.match(/[\s\S]{1,1600}(?=\s|$)|[\s\S]{1,1600}/g)||[''])}
  try{p=+localStorage[key]||0;reader=localStorage.zvr||=Math.random().toString(36).slice(2)}catch{}
  api('read/'+id,'POST',{reader});
- app.innerHTML=`<div id="reader"><div class="row"><a class="btn" href="#/biblio">Retour à la bibliothèque</a><select id="ch" aria-label="Chapitre">${starts.map(([n,i])=>`<option value="${i}">${e(n)}</option>`).join('')}</select><button id="less">A−</button><button id="more">A+</button><button id="night">Mode nuit</button><button id="full">Plein écran</button></div><h2>${e(t.title)}</h2><div id="page"></div><progress id="bar"></progress><div class="row"><button id="prev">Page précédente</button><span id="no"></span><button id="next">Page suivante</button></div></div>`;
- async function show(n){if(!pages.length)return $('#page').textContent='Ce tome n’a pas encore de contenu.';p=Math.max(0,Math.min(n,pages.length-1));const mine=++turn;try{localStorage[key]=p}catch{}
+ app.innerHTML=`<div id="reader"><button id="close" title="Fermer" aria-label="Fermer">✕</button><div class="row"><a class="btn" href="#/biblio">Retour à la bibliothèque</a><select id="ch" aria-label="Chapitre">${starts.map(([n,i])=>`<option value="${i}">${e(n)}</option>`).join('')}</select><button id="less">A−</button><button id="more">A+</button><button id="night">Mode nuit</button><button id="full">Plein écran</button></div><h2>${e(t.title)}</h2><div id="page"></div><progress id="bar"></progress><div class="row"><button id="prev">Page précédente</button><span id="no"></span><button id="next">Page suivante</button></div></div>`;
+ async function show(n){if(!pages.length)return $('#page').textContent='Ce tome n’a pas encore de contenu.';const q=Math.max(0,Math.min(n,pages.length-1));if(q!==p&&q===n)flip(q>p);p=q;const mine=++turn;try{localStorage[key]=p}catch{}
   $('#no').textContent=`Page ${p+1} sur ${pages.length}`;$('#bar').value=(p+1)/pages.length;const c=starts.filter(s=>s[1]<=p).pop();if(c)$('#ch').value=c[1];
   if(!pdf){$('#page').style.fontSize=size+'px';$('#page').textContent=pages[p];return}
   const pg=await pdf.getPage(p+1),w=Math.min($('#page').clientWidth,800)*size/18,v=pg.getViewport({scale:w/pg.getViewport({scale:1}).width*devicePixelRatio}),cv=document.createElement('canvas');
   cv.width=v.width;cv.height=v.height;cv.style.width=w+'px';await pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;if(mine===turn)$('#page').replaceChildren(cv)}
+ $('#close').onclick=()=>document.fullscreenElement?document.exitFullscreen():location.hash='#/';
  $('#prev').onclick=()=>show(p-1);$('#next').onclick=()=>show(p+1);$('#ch').onchange=v=>show(+v.target.value);
  $('#less').onclick=()=>{size=Math.max(12,size-2);show(p)};$('#more').onclick=()=>{size=Math.min(34,size+2);show(p)};
  $('#night').onclick=()=>$('#reader').classList.toggle('night');$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#reader').requestFullscreen?.();
@@ -268,4 +168,4 @@ async function admin(){if(!(await api('me')).admin){app.innerHTML='<p>Accès ré
 function route(){onKey=null;const [,page,id]=location.hash.split('/');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#/'+(page||'')));page==='biblio'?biblio():page==='lire'?read(+id):page==='admin'?admin():home()}
 onhashchange=route;route();
 onkeydown=v=>{if(dlg.open||v.ctrlKey||v.metaKey||v.altKey||/INPUT|TEXTAREA|SELECT/.test(v.target.tagName))return;if(v.key.toLowerCase()==='w'){v.preventDefault();sessionStorage.zvs==='1'?location.hash='#/admin':login()}else onKey?.(v.key)};
-</script></body></html>
+</script></html>
