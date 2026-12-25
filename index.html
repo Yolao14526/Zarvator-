@@ -37,7 +37,8 @@ dialog{border-radius:18px;padding:1.6rem;box-shadow:0 0 70px #8b3dff77}input:foc
 #page{padding:1rem;border:1px solid #8b3dff44;border-radius:12px;background:#0b0718}
 </style>
 <header><a class="logo" href="#/">ZERVATOR</a><nav><a href="#/">Accueil</a><a href="#/biblio">Bibliothèque</a></nav></header><main id="app"></main><dialog id="dlg"></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const openPdf=o=>pdfjsLib.getDocument({...o,isEvalSupported:false}).promise;
@@ -52,9 +53,11 @@ async function gh(path,method='GET',body){const c=cfg(),r=await fetch(`https://a
 const sha=async p=>(await gh('/contents/'+p))?.sha;
 const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b)});
 const put=async(p,blob)=>gh('/contents/'+p,'PUT',{message:'Zervator : '+p,content:await b64(blob),sha:await sha(p)});
-async function publish(){const m=await dbGet('meta');let sent=await dbGet('sent')||[];if(!m||!m.tomes.length&&!m.characters.length&&!sent.length)return;
+async function publish(){const m=await dbGet('meta');let sent=await dbGet('sent')||[];
  if(!cfg())return toast('Enregistré sur ce PC. Pour publier, ouvrez « Connexion GitHub ».');
  toast('Publication en cours… ne fermez pas la page.');
+ await put('index.html',new Blob([SOURCE]));
+ if(!m||!m.tomes.length&&!m.characters.length&&!sent.length)return toast('Site mis à jour sur GitHub. Ajoutez un tome pour le publier.');
  const tomes=[],keep=[];
  for(const t of m.tomes.filter(t=>t.published)){const {url,chapters,total,...o}=t;
   for(const [k,f,ext] of [['pdf','pf','pdf'],['cover','cf','img']]){if(!t[k])continue;const blob=await dbGet(t.id+'.'+k);
@@ -65,8 +68,9 @@ async function publish(){const m=await dbGet('meta');let sent=await dbGet('sent'
  await put('data.json',new Blob([JSON.stringify({tomes,chapters:m.chapters.filter(c=>ids.includes(c.tome)),characters:m.characters,readers:[],n:m.n})]));
  for(const p of sent.filter(p=>!keep.includes(p))){const s=await sha(p);if(s)await gh('/contents/'+p,'DELETE',{message:'Retrait '+p,sha:s});sent=sent.filter(x=>x!==p);await dbSet('sent',sent)}
  toast('Enregistré et publié sur le site. Visible par tous dans une à deux minutes.')}
+const netMsg=x=>x instanceof TypeError?'connexion à GitHub impossible (vérifiez Internet et recollez le token)':x.message;
 let timer,chain=Promise.resolve();
-const later=()=>{clearTimeout(timer);timer=setTimeout(()=>chain=chain.then(publish).catch(x=>toast('Enregistré sur ce PC, mais non publié : '+x.message)),1500)};
+const later=()=>{clearTimeout(timer);timer=setTimeout(()=>chain=chain.then(publish).catch(x=>toast('Enregistré sur ce PC, mais non publié : '+netMsg(x))),1500)};
 async function api(u,method,b,raw){const r=await local(u,method,b,raw);if(method&&method!=='GET'&&!/^(read|login|logout|password)/.test(u))later();return r}
 async function local(u,method='GET',b,raw){
  const own=await dbGet('meta'),rem=await remote(),pub=!!rem&&sessionStorage.zvs!=='1';const m=(pub?rem:own||rem)||{tomes:[],chapters:[],characters:[],readers:[],n:0},adm=m.admin?.v===2?m.admin:{user:'Yolao',salt:'db1fe62ac1e99a28ff2863106c11aeae',hash:'63,211,59,3,139,249,239,251,88,146,235,113,42,175,233,146,207,17,206,152,50,115,250,2,89,91,63,60,58,61,198,116',v:2},save=()=>dbSet('meta',m),[a,id,act]=u.split('?')[0].split('/'),i=+id;
@@ -144,7 +148,7 @@ async function admin(){if(!(await api('me')).admin){app.innerHTML='<p>Accès ré
  <h2>Personnages</h2>${b('pnew','','Ajouter un personnage')}${d.characters.map(c=>`<div class="box row">${e(c.name)} ${b('pdel',c.id,'Supprimer')}</div>`).join('')}`;
  app.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=async()=>{const a=btn.dataset.a,i=+btn.dataset.i,t=d.tomes.find(x=>x.id===i),c=list.find(x=>x.id===i);
   if(a==='out'){await api('logout','POST');location.hash='#/'}
-  if(a==='gh')form(field('Dépôt (pseudo/nom-du-depot)','repo',cfg()?.repo)+field('Token GitHub','token',cfg()?.token,'password'),'Enregistrer',async f=>{const old=localStorage.zgh;localStorage.zgh=JSON.stringify({repo:f.repo.value.trim().replace(/^https:\/\/github\.com\/|\/$/g,''),token:f.token.value.trim()});try{await gh('')}catch(x){old?localStorage.zgh=old:localStorage.removeItem('zgh');throw x}later()});
+  if(a==='gh')form(field('Dépôt (pseudo/nom-du-depot)','repo',cfg()?.repo)+field('Token GitHub','token',cfg()?.token,'password'),'Enregistrer',async f=>{const old=localStorage.zgh;localStorage.zgh=JSON.stringify({repo:f.repo.value.trim().replace(/^https:\/\/github\.com\/|\.git$|\/$/g,'').replace(/^(?:https:\/\/)?([\w-]+)\.github\.io\/([\w.-]+).*$/,'$1/$2'),token:f.token.value.trim()});try{await gh('')}catch(x){old?localStorage.zgh=old:localStorage.removeItem('zgh');throw Error(netMsg(x))}later()});
   if(a==='new')editTome();if(a==='edit')editTome(t);if(a==='del')del('tomes/'+i);
   if(a==='pub'){await api('tomes','POST',{...t,published:!t.published});route()}
   if(a==='ch'){sel=i;route()}
