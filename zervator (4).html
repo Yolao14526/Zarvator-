@@ -1,0 +1,159 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zervator</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&display=swap" rel="stylesheet"><style>:root{--v:#8b3dff;--b:#1fa8ff;color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#05030c;color:#e9e6ff;font:16px/1.6 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1rem 5vw;border-bottom:1px solid #8b3dff55}
+a{color:inherit;text-decoration:none}nav{display:flex;gap:1.5rem}
+.logo,h1,h2{font-family:Palatino,"Palatino Linotype",serif;letter-spacing:.08em}
+main{padding:0 5vw 4rem;animation:in .5s}@keyframes in{from{opacity:0}}
+.hero{text-align:center;padding:14vh 1rem;background:radial-gradient(ellipse 60% 45%,#8b3dff66,#1fa8ff22 50%,transparent 75%)}
+.hero h1{font-size:clamp(2.6rem,11vw,9rem);margin:0;text-shadow:0 0 18px var(--v),0 0 70px var(--b);animation:glow 4s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 32px var(--b),0 0 100px var(--v)}}
+button,.btn,input,select,textarea{font:inherit;color:inherit;background:#120c24;border:1px solid #8b3dff88;border-radius:4px;padding:.5rem .9rem}
+button,.btn{cursor:pointer;display:inline-block}button:hover,.btn:hover{box-shadow:0 0 18px var(--v)}.main{background:linear-gradient(90deg,var(--v),#1668d8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2rem}
+.cover{aspect-ratio:2/3;width:100%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(160deg,#2b0f66,#05030c 55%,#07406e);font:4rem Palatino,serif;box-shadow:0 10px 40px #8b3dff44;transition:.4s}
+article:hover .cover{transform:translateY(-8px);box-shadow:0 18px 55px #1fa8ff77}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.6rem 0}
+.box{border-top:1px solid #8b3dff55;padding:.8rem 0}label{display:block;margin:.6rem 0}label>:not([type=checkbox]){display:block;width:100%}
+dialog{background:#0d0819;color:inherit;border:1px solid var(--v);width:min(620px,94vw)}dialog::backdrop{background:#000c}
+#reader{background:#05030c;padding:1rem 0;overflow:auto}#page{max-width:70ch;margin:auto;overflow:auto;white-space:pre-wrap;font-family:Georgia,serif}
+#page canvas{display:block;margin:auto}.night #page{color:#c9a982}.night canvas{filter:invert(.9) hue-rotate(180deg)}
+progress{width:100%;accent-color:var(--v)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;align-items:center;background:#0a0618dd;backdrop-filter:blur(12px);box-shadow:0 4px 30px #8b3dff44}
+.logo{font-size:1.7rem;text-shadow:0 0 14px var(--v),0 0 30px var(--b)}nav{gap:.4rem;padding:.3rem;border:1px solid #8b3dff66;border-radius:99px;flex-wrap:wrap}
+nav a{padding:.4rem 1.1rem;border-radius:99px;transition:.3s}nav a:hover{background:#8b3dff33;box-shadow:0 0 16px #1fa8ff88}nav a.on{background:linear-gradient(90deg,var(--v),#1668d8)}
+@media(max-width:600px){header{justify-content:center}nav a{padding:.3rem .7rem}}
+
+body{background:radial-gradient(1px 1px at 20% 30%,#fff9,transparent),radial-gradient(1px 1px at 70% 60%,#1fa8ff,transparent),radial-gradient(1px 1px at 45% 85%,#b98aff,transparent),#05030c;background-size:230px 230px,310px 310px,170px 170px,auto}
+.logo,h1,h2,h3{font-family:Cinzel,Palatino,serif}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0 -5vw 3rem;background:radial-gradient(circle,#1a0b40,transparent 70%);border-bottom:1px solid #1fa8ff66}
+.hero::before{content:"";position:absolute;z-index:-1;width:min(560px,88vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(transparent,#8b3dff,transparent 35%,#1fa8ff,transparent 70%);-webkit-mask:radial-gradient(transparent 66%,#000 67%);mask:radial-gradient(transparent 66%,#000 67%);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h2{font-size:1.8rem;margin-top:3.5rem;padding-bottom:.4rem;border-bottom:1px solid;border-image:linear-gradient(90deg,#8b3dff,#1fa8ff,transparent) 1}
+button,.btn{border-radius:99px;padding:.6rem 1.4rem;transition:.25s}button:hover,.btn:hover{transform:translateY(-2px)}.main{border-color:#b98aff;box-shadow:0 0 22px #8b3dff77}
+.grid article{padding:1rem;border:1px solid #8b3dff44;border-radius:14px;background:linear-gradient(#150d2bcc,#080512cc)}.cover{border-radius:4px 10px 10px 4px;border-left:5px solid #b98aff}
+#app>.box.row{padding:1rem;margin:.6rem 0;border:1px solid #8b3dff44;border-radius:12px;background:#100a22}
+dialog{border-radius:18px;padding:1.6rem;box-shadow:0 0 70px #8b3dff77}input:focus,textarea:focus,select:focus{outline:2px solid #1fa8ff}
+#page{padding:1rem;border:1px solid #8b3dff44;border-radius:12px;background:#0b0718}
+</style>
+<header><a class="logo" href="#/">ZERVATOR</a><nav><a href="#/">Accueil</a><a href="#/biblio">Bibliothèque</a></nav></header><main id="app"></main><dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const openPdf=o=>pdfjsLib.getDocument({...o,isEvalSupported:false}).promise;
+let dbp;const idb=(mode,fn)=>(dbp||=new Promise((ok,no)=>{const r=indexedDB.open('zervator',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})).then(db=>new Promise((ok,no)=>{const t=db.transaction('s',mode),q=fn(t.objectStore('s'));t.oncomplete=()=>ok(q.result);t.onabort=t.onerror=()=>no(Error('Enregistrement impossible : espace du navigateur insuffisant ?'))}));
+const dbGet=k=>idb('readonly',s=>s.get(k)),dbSet=(k,v)=>idb('readwrite',s=>s.put(v,k)),dbDel=k=>idb('readwrite',s=>s.delete(k));
+const urls={};
+const hash=async(p,salt)=>Array.from(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:200000},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256))).join();
+let remP;const remote=()=>remP||=location.protocol.startsWith('http')?fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+const cfg=()=>{try{return JSON.parse(localStorage.zgh)}catch{return null}};
+function toast(t){let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.style.cssText='position:fixed;bottom:1rem;left:1rem;right:1rem;padding:1rem;border:1px solid #1fa8ff;border-radius:12px;background:#120c24;z-index:9;text-align:center';document.body.append(d)}d.textContent=t;d.hidden=false;clearTimeout(d.t);if(!t.includes('…'))d.t=setTimeout(()=>d.hidden=true,9000)}
+async function gh(path,method='GET',body){const c=cfg(),r=await fetch(`https://api.github.com/repos/${c.repo}${path}`,{method,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});if(r.status===404&&method==='GET'&&path)return null;if(!r.ok)throw Error(r.status===401?'token refusé':r.status===403||r.status===404?'dépôt introuvable ou droit « Contents » manquant':'erreur GitHub '+r.status);return r.json()}
+const sha=async p=>(await gh('/contents/'+p))?.sha;
+const b64=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(b)});
+const put=async(p,blob)=>gh('/contents/'+p,'PUT',{message:'Zervator : '+p,content:await b64(blob),sha:await sha(p)});
+async function publish(){const m=await dbGet('meta');let sent=await dbGet('sent')||[];if(!m||!m.tomes.length&&!m.characters.length&&!sent.length)return;
+ if(!cfg())return toast('Enregistré sur ce PC. Pour publier, ouvrez « Connexion GitHub ».');
+ toast('Publication en cours… ne fermez pas la page.');
+ const tomes=[],keep=[];
+ for(const t of m.tomes.filter(t=>t.published)){const {url,chapters,total,...o}=t;
+  for(const [k,f,ext] of [['pdf','pf','pdf'],['cover','cf','img']]){if(!t[k])continue;const blob=await dbGet(t.id+'.'+k);
+   if(!o[f]){o[f]=t[f]=`livres/${t.id}-${Date.now()}.${ext==='pdf'?'pdf':(blob.type.split('/')[1]||'jpg')}`;await dbSet('meta',m)}
+   keep.push(o[f]);if(!sent.includes(o[f])&&blob){if(blob.size>1e8)throw Error(`« ${t.title} » dépasse 100 Mo, la limite de GitHub`);await put(o[f],blob);sent.push(o[f]);await dbSet('sent',sent)}}
+  tomes.push(o)}
+ const ids=tomes.map(t=>t.id);
+ await put('data.json',new Blob([JSON.stringify({tomes,chapters:m.chapters.filter(c=>ids.includes(c.tome)),characters:m.characters,readers:[],n:m.n})]));
+ for(const p of sent.filter(p=>!keep.includes(p))){const s=await sha(p);if(s)await gh('/contents/'+p,'DELETE',{message:'Retrait '+p,sha:s});sent=sent.filter(x=>x!==p);await dbSet('sent',sent)}
+ toast('Enregistré et publié sur le site. Visible par tous dans une à deux minutes.')}
+let timer,chain=Promise.resolve();
+const later=()=>{clearTimeout(timer);timer=setTimeout(()=>chain=chain.then(publish).catch(x=>toast('Enregistré sur ce PC, mais non publié : '+x.message)),1500)};
+async function api(u,method,b,raw){const r=await local(u,method,b,raw);if(method&&method!=='GET'&&!/^(read|login|logout|password)/.test(u))later();return r}
+async function local(u,method='GET',b,raw){
+ const own=await dbGet('meta'),rem=await remote(),pub=!!rem&&sessionStorage.zvs!=='1';const m=(pub?rem:own||rem)||{tomes:[],chapters:[],characters:[],readers:[],n:0},adm=m.admin?.v===2?m.admin:{user:'Yolao',salt:'db1fe62ac1e99a28ff2863106c11aeae',hash:'63,211,59,3,139,249,239,251,88,146,235,113,42,175,233,146,207,17,206,152,50,115,250,2,89,91,63,60,58,61,198,116',v:2},save=()=>dbSet('meta',m),[a,id,act]=u.split('?')[0].split('/'),i=+id;
+ const logged=()=>sessionStorage.zvs==='1';
+ const view=async t=>{const l=m.chapters.filter(c=>c.tome===t.id);if(t.cover&&!urls[t.id]){const f=await dbGet(t.id+'.cover');if(f)urls[t.id]=URL.createObjectURL(f)}return {...t,url:(!pub&&urls[t.id])||t.cf,chapters:l.length,total:t.pdf?t.pages:l.reduce((s,c)=>s+Math.ceil(c.content.length/1600),0)}};
+ const views=l=>Promise.all([...l].sort((x,y)=>x.num-y.num).map(view));
+ if(a==='home')return {tomes:await views(m.tomes.filter(t=>t.published)),characters:m.characters};
+ if(a==='me')return {admin:logged()};
+ if(a==='tomes'&&method==='GET'){const t=m.tomes.find(t=>t.id===i);if(!t||!t.published&&!logged())throw Error('Tome introuvable');return {...await view(t),list:m.chapters.filter(c=>c.tome===i)}}
+ if(a==='read'){if(pub)return {};const t=m.tomes.find(t=>t.id===i);if(t){t.reads++;if(!m.readers.includes(b.reader))m.readers.push(b.reader);await save()}return {}}
+ if(a==='login'){if(b.user!==adm.user||await hash(b.password,adm.salt)!==adm.hash)throw Error('Identifiant ou mot de passe incorrect');sessionStorage.zvs='1';return {}}
+ if(!logged())throw Error('Connexion requise');
+ if(a==='logout'){sessionStorage.removeItem('zvs');return {}}
+ if(a==='admin')return {tomes:await views(m.tomes),characters:m.characters,readers:m.readers.length};
+ if(a==='password'){if(await hash(b.old,adm.salt)!==adm.hash||b.new.length<8)throw Error('Ancien mot de passe faux, ou nouveau trop court');m.admin={...adm,hash:await hash(b.new,adm.salt)}}
+ else if(method==='PUT'){const t=m.tomes.find(t=>t.id===i);await dbSet(i+'.'+act,raw);if(act==='pdf'){delete t.pf;t.pdf=1;t.pages=+u.split('pages=')[1]}else{delete t.cf;t.cover=1;delete urls[i]}}
+ else if(method==='DELETE'){m[a]=m[a].filter(x=>x.id!==i);if(a==='tomes'){m.chapters=m.chapters.filter(c=>c.tome!==i);await dbDel(i+'.pdf');await dbDel(i+'.cover')}}
+ else if(a==='chapters'&&act){const c=m.chapters.find(c=>c.id===i),l=m.chapters.filter(x=>x.tome===c.tome),o=l[l.indexOf(c)+(act==='up'?-1:1)];if(o){const x=m.chapters.indexOf(c),y=m.chapters.indexOf(o);[m.chapters[x],m.chapters[y]]=[o,c]}}
+ else{const v={...b,num:+b.num||0,page:+b.page||1},old=m[a].find(x=>x.id===b.id);
+  if(old)Object.assign(old,v,{num:a==='tomes'?v.num:old.num,id:old.id});else{v.id=++m.n;if(a==='tomes')Object.assign(v,{created:Date.now(),reads:0});m[a].push(v)}
+  await save();return {id:old?old.id:v.id}}
+ await save();return {}}
+
+onunhandledrejection=v=>alert(v.reason.message);
+const ST={cours:'En cours',prep:'En préparation',fini:'Terminé'};
+const cover=t=>t.cover?`<img class="cover" src="${t.url}" alt="Couverture de ${e(t.title)}">`:`<div class="cover">${t.num}</div>`;
+const card=t=>`<article>${cover(t)}<h3>Tome ${t.num} : ${e(t.title)}</h3><p>${e(t.summary)}</p><p>${t.chapters} chapitre(s), ${t.total} page(s). ${ST[t.status]}</p>${t.total?`<a class="btn main" href="#/lire/${t.id}">Lire maintenant</a>`:'<em>Bientôt disponible</em>'}</article>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>Aucun tome ici pour le moment.</p>';
+const latest=a=>[...a].sort((x,y)=>y.created-x.created).slice(0,4);
+async function home(){const d=await api('home'),first=d.tomes.find(t=>t.total);
+ app.innerHTML=`<section class="hero"><h1>ZERVATOR</h1><p>Franchissez le seuil. Chaque tome ouvre une nouvelle part de l’univers.</p><a class="btn main" href="${first?'#/lire/'+first.id:'#/biblio'}">Commencer à lire</a></section>
+ <h2>L’univers</h2><p>Retrouvez ici toute la saga Zervator, chapitre après chapitre, et reprenez votre lecture là où vous l’avez laissée.</p>
+ <h2>Nos tomes</h2>${grid(d.tomes)}<h2>Derniers livres ajoutés</h2>${grid(latest(d.tomes))}
+ <h2>Tomes populaires</h2><ol>${[...d.tomes].sort((a,b)=>b.reads-a.reads).slice(0,5).map(t=>`<li><a href="#/lire/${t.id}">${e(t.title)}</a> (${t.reads} lecture(s))</li>`).join('')}</ol>
+ <h2>Personnages</h2><div class="grid">${d.characters.map(c=>`<div class="box"><h3>${e(c.name)}</h3><b>${e(c.role)}</b><p>${e(c.bio)}</p></div>`).join('')||'<p>Les personnages seront bientôt révélés.</p>'}</div>`}
+async function biblio(f='all'){const {tomes}=await api('home'),F={all:['Tous les tomes',a=>a],new:['Dernières sorties',latest],prep:['En préparation',a=>a.filter(t=>t.status==='prep')],fini:['Terminés',a=>a.filter(t=>t.status==='fini')]};
+ app.innerHTML=`<h1>Bibliothèque</h1><div class="row">${Object.keys(F).map(k=>`<button data-k="${k}" class="${k===f?'main':''}">${F[k][0]}</button>`).join('')}</div>${grid(F[f][1](tomes))}`;
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>biblio(b.dataset.k))}
+const pdfSource=async t=>{const f=(sessionStorage.zvs==='1'||!t.pf)&&await dbGet(t.id+'.pdf');return f?{data:await f.arrayBuffer()}:{url:t.pf}};
+let onKey;
+async function read(id){const t=await api('tomes/'+id),key='zv'+id;let pages=[],starts=[],pdf,size=18,p=0,turn=0,reader;
+ if(t.pdf){pdf=await openPdf(await pdfSource(t));pages=Array(pdf.numPages);starts=t.list.map(c=>[c.title,c.page-1])}
+ else for(const c of t.list){starts.push([c.title,pages.length]);pages.push(...c.content.match(/[\s\S]{1,1600}(?=\s|$)|[\s\S]{1,1600}/g)||[''])}
+ try{p=+localStorage[key]||0;reader=localStorage.zvr||=Math.random().toString(36).slice(2)}catch{}
+ api('read/'+id,'POST',{reader});
+ app.innerHTML=`<div id="reader"><div class="row"><a class="btn" href="#/biblio">Retour à la bibliothèque</a><select id="ch" aria-label="Chapitre">${starts.map(([n,i])=>`<option value="${i}">${e(n)}</option>`).join('')}</select><button id="less">A−</button><button id="more">A+</button><button id="night">Mode nuit</button><button id="full">Plein écran</button></div><h2>${e(t.title)}</h2><div id="page"></div><progress id="bar"></progress><div class="row"><button id="prev">Page précédente</button><span id="no"></span><button id="next">Page suivante</button></div></div>`;
+ async function show(n){if(!pages.length)return $('#page').textContent='Ce tome n’a pas encore de contenu.';p=Math.max(0,Math.min(n,pages.length-1));const mine=++turn;try{localStorage[key]=p}catch{}
+  $('#no').textContent=`Page ${p+1} sur ${pages.length}`;$('#bar').value=(p+1)/pages.length;const c=starts.filter(s=>s[1]<=p).pop();if(c)$('#ch').value=c[1];
+  if(!pdf){$('#page').style.fontSize=size+'px';$('#page').textContent=pages[p];return}
+  const pg=await pdf.getPage(p+1),w=Math.min($('#page').clientWidth,800)*size/18,v=pg.getViewport({scale:w/pg.getViewport({scale:1}).width*devicePixelRatio}),cv=document.createElement('canvas');
+  cv.width=v.width;cv.height=v.height;cv.style.width=w+'px';await pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;if(mine===turn)$('#page').replaceChildren(cv)}
+ $('#prev').onclick=()=>show(p-1);$('#next').onclick=()=>show(p+1);$('#ch').onchange=v=>show(+v.target.value);
+ $('#less').onclick=()=>{size=Math.max(12,size-2);show(p)};$('#more').onclick=()=>{size=Math.min(34,size+2);show(p)};
+ $('#night').onclick=()=>$('#reader').classList.toggle('night');$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('#reader').requestFullscreen?.();
+ onKey=k=>{if(k==='ArrowLeft')show(p-1);if(k==='ArrowRight')show(p+1)};show(p)}
+function form(html,label,fn){dlg.innerHTML=`<form>${html}<p class="err"></p><div class="row"><button class="main">${label}</button><button type="button" id="x">Fermer</button></div></form>`;dlg.showModal();$('#x').onclick=()=>dlg.close();const f=dlg.firstChild;
+ f.onsubmit=async v=>{v.preventDefault();const m=f.querySelector('.err'),k=f.querySelector('.main');k.disabled=true;m.textContent='Enregistrement en cours, patientez…';try{await fn(f.elements);dlg.close();route()}catch(x){m.textContent=x.message;k.disabled=false}}}
+const field=(l,n,v='',type='text')=>`<label>${l}<input name="${n}" type="${type}" value="${e(v)}"></label>`;
+const area=(l,n,v='')=>`<label>${l}<textarea name="${n}" rows="6">${e(v)}</textarea></label>`;
+function login(){form(`<h2>Administration</h2>${field('Identifiant','user')}${field('Mot de passe','password','','password')}<label><input type="checkbox" id="eye"> Afficher le mot de passe</label>`,'Se connecter',async f=>{await api('login','POST',{user:f.user.value,password:f.password.value});location.hash='#/admin'});
+ $('#eye').onchange=v=>dlg.querySelector('[name=password]').type=v.target.checked?'text':'password'}
+function editTome(t={}){form(`${field('Numéro','num',t.num,'number')}${field('Titre','title',t.title)}${area('Résumé','summary',t.summary)}<label>État<select name="status">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${k===t.status?'selected':''}>${v}</option>`).join('')}</select></label><label><input type="checkbox" name="published" ${t.published?'checked':''}> Publié</label><label>Couverture<input type="file" name="cover" accept="image/png,image/jpeg,image/webp"></label><label>Livre PDF<input type="file" name="pdf" accept="application/pdf"></label>`,'Enregistrer',async f=>{
+ const {id}=await api('tomes','POST',{id:t.id,num:f.num.value,title:f.title.value,summary:f.summary.value,status:f.status.value,published:f.published.checked});t.id=id;
+ const c=f.cover.files[0],d=f.pdf.files[0];if(c)await api(`tomes/${id}/cover`,'PUT',0,c);
+ if(d){const n=(await openPdf({data:await d.arrayBuffer()})).numPages;await api(`tomes/${id}/pdf?pages=${n}`,'PUT',0,d)}})}
+function editChapter(c){form(`${field('Titre','title',c.title)}${area('Texte (tome sans PDF)','content',c.content)}${field('Page de début (tome PDF)','page',c.page||1,'number')}`,'Enregistrer',f=>api('chapters','POST',{id:c.id,tome:c.tome,title:f.title.value,content:f.content.value,page:f.page.value}))}
+async function del(u){if(confirm('Supprimer définitivement ?')){await api(u,'DELETE');route()}}
+let sel;
+async function admin(){if(!(await api('me')).admin){app.innerHTML='<p>Accès réservé.</p><button id="in">Se connecter</button>';$('#in').onclick=login;return}
+ const d=await api('admin'),cur=d.tomes.find(t=>t.id===sel)||d.tomes[0],list=cur?(await api('tomes/'+cur.id)).list:[];
+ const sum=k=>d.tomes.reduce((a,t)=>a+t[k],0),b=(a,i,l)=>`<button data-a="${a}" data-i="${i??''}">${l}</button>`;
+ app.innerHTML=`<h1>Tableau de bord</h1><p>${d.tomes.length} tome(s), ${sum('chapters')} chapitre(s), ${d.readers} lecteur(s), ${sum('reads')} lecture(s)</p><p>Derniers ajouts : ${latest(d.tomes).map(t=>e(t.title)).join(', ')||'aucun'}</p>${b('out','','Déconnexion')} ${b('pw','','Changer le mot de passe')} ${b('gh','','Connexion GitHub')}
+ <h2>Gestion des tomes</h2>${b('new','','Ajouter un tome')}${d.tomes.map(t=>`<div class="box row"><b>Tome ${t.num} : ${e(t.title)}</b>${t.published?'publié':'brouillon'}, ${t.reads} lecture(s) ${b('edit',t.id,'Modifier')}${b('pub',t.id,t.published?'Dépublier':'Publier')}${b('ch',t.id,'Chapitres')}${b('del',t.id,'Supprimer')}</div>`).join('')}
+ <h2>Gestion des chapitres</h2>${cur?`<p>${e(cur.title)}</p>${b('cnew','','Ajouter un chapitre')}${list.map(c=>`<div class="box row">${e(c.title)} ${b('up',c.id,'Monter')}${b('down',c.id,'Descendre')}${b('cedit',c.id,'Modifier')}${b('cdel',c.id,'Supprimer')}</div>`).join('')}`:'<p>Ajoutez d’abord un tome.</p>'}
+ <h2>Personnages</h2>${b('pnew','','Ajouter un personnage')}${d.characters.map(c=>`<div class="box row">${e(c.name)} ${b('pdel',c.id,'Supprimer')}</div>`).join('')}`;
+ app.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=async()=>{const a=btn.dataset.a,i=+btn.dataset.i,t=d.tomes.find(x=>x.id===i),c=list.find(x=>x.id===i);
+  if(a==='out'){await api('logout','POST');location.hash='#/'}
+  if(a==='gh')form(field('Dépôt (pseudo/nom-du-depot)','repo',cfg()?.repo)+field('Token GitHub','token',cfg()?.token,'password'),'Enregistrer',async f=>{const old=localStorage.zgh;localStorage.zgh=JSON.stringify({repo:f.repo.value.trim().replace(/^https:\/\/github\.com\/|\/$/g,''),token:f.token.value.trim()});try{await gh('')}catch(x){old?localStorage.zgh=old:localStorage.removeItem('zgh');throw x}later()});
+  if(a==='new')editTome();if(a==='edit')editTome(t);if(a==='del')del('tomes/'+i);
+  if(a==='pub'){await api('tomes','POST',{...t,published:!t.published});route()}
+  if(a==='ch'){sel=i;route()}
+  if(a==='cnew')editChapter({tome:cur.id});if(a==='cedit')editChapter(c);if(a==='cdel')del('chapters/'+i);
+  if(a==='up'||a==='down'){await api(`chapters/${i}/${a}`,'POST');route()}
+  if(a==='pdel')del('characters/'+i);
+  if(a==='pnew')form(field('Nom','name')+field('Rôle','role')+area('Description','bio'),'Ajouter',f=>api('characters','POST',{name:f.name.value,role:f.role.value,bio:f.bio.value}));
+  if(a==='pw')form(field('Ancien mot de passe','old','','password')+field('Nouveau (12 caractères minimum)','nw','','password'),'Changer',async f=>{await api('password','POST',{old:f.old.value,new:f.nw.value});alert('Mot de passe changé. Reconnectez-vous.')})})}
+function route(){onKey=null;const [,page,id]=location.hash.split('/');document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#/'+(page||'')));page==='biblio'?biblio():page==='lire'?read(+id):page==='admin'?admin():home()}
+onhashchange=route;route();
+onkeydown=v=>{if(dlg.open||v.ctrlKey||v.metaKey||v.altKey||/INPUT|TEXTAREA|SELECT/.test(v.target.tagName))return;if(v.key.toLowerCase()==='w'){v.preventDefault();sessionStorage.zvs==='1'?location.hash='#/admin':login()}else onKey?.(v.key)};
+</script></html>
